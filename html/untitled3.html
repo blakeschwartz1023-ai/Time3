@@ -1,0 +1,323 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>untitled3</title>
+<meta name="generator" content="MATLAB 26.1">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-06-16">
+<meta name="DC.source" content="untitled3.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<pre class="codeinput">
+<span class="comment">% Ex 1</span>
+
+fname = <span class="string">'EGR115_Grades.xlsx'</span>;
+sname = <span class="string">'Quiz#3'</span>;
+T = readtable(fname,<span class="string">'Sheet'</span>,sname);
+figure(1)
+plot(T.Grade,<span class="string">'o'</span>)
+ylabel(<span class="string">'Grade (%)'</span>);
+ylim([0 100]);
+grid <span class="string">on</span>
+
+<span class="keyword">for</span> i = 1:height(T)
+    <span class="keyword">if</span> T.Grade(i) &gt;= 80
+        T.Letter(i) = <span class="string">"Pass"</span>;
+    <span class="keyword">else</span>
+        T.Letter(i) = <span class="string">"Fail"</span>;
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+sname_new = <span class="string">'LetterGrade'</span>;
+writetable(T, fname, <span class="string">'Sheet'</span>, sname_new);
+fprintf(<span class="string">'Grades processed and saved to sheet: %s\n'</span>, sname_new);
+
+<span class="comment">%Ex 2</span>
+
+Rn = 1;
+T = 1;
+a = 0.05;
+
+t = 0:0.01:30;
+R = Rn*exp(-a*t);
+x = R.*cos(t/T);
+y = R.*sin(t/T);
+
+figure(2)
+plot3(x,y,t)
+grid <span class="string">on</span>
+xlabel(<span class="string">'X [m]'</span>);
+ylabel(<span class="string">'Y [m]'</span>);
+zlabel(<span class="string">'Time [sec]'</span>);
+
+figure(3)
+plot3(x,y,t)
+grid <span class="string">on</span>
+view(2)
+axis <span class="string">equal</span>
+xlabel(<span class="string">'X [m]'</span>);
+ylabel(<span class="string">'Y [m]'</span>);
+zlabel(<span class="string">'Time [sec]'</span>);
+
+<span class="comment">% Ex 3</span>
+x = -5:0.2:5;
+y = -5:0.2:5;
+
+[X, Y] = meshgrid(x, y);
+
+Z = cos(X) .* sin(Y);
+figure(4)
+mesh(X, Y, Z)
+title(<span class="string">'3D Mesh Plot'</span>)
+xlabel(<span class="string">'X'</span>); ylabel(<span class="string">'Y'</span>); zlabel(<span class="string">'Z'</span>);
+colorbar
+
+<span class="comment">%Ex 4</span>
+
+figure(5)
+surf(X, Y, Z)
+title(<span class="string">'3D Surface Plot'</span>)
+xlabel(<span class="string">'X'</span>); ylabel(<span class="string">'Y'</span>); zlabel(<span class="string">'Z'</span>)
+colorbar
+
+<span class="comment">%Ex 5</span>
+
+figure(6)
+scatter3(X, Y, Z)
+title(<span class="string">'3D Scatter Plot'</span>)
+xlabel(<span class="string">'X'</span>); ylabel(<span class="string">'Y'</span>); zlabel(<span class="string">'Z'</span>);
+colorbar
+
+<span class="comment">% Ex 6</span>
+
+<span class="comment">% clear; close all; clc;</span>
+load(<span class="string">'states_2bp.mat'</span>)
+[x,y,z]=sphere;
+x=x*6378; y=y*6378; z=z*6378;
+
+figure(7)
+surf(x,y,z);
+hold <span class="string">on</span>
+
+plot3(S(:,1),S(:,2),S(:,3))
+hold <span class="string">off</span>
+axis <span class="string">equal</span>
+xlabel(<span class="string">'X (km)'</span>)
+ylabel(<span class="string">'Y (km)'</span>)
+zlabel(<span class="string">'Z (km)'</span>)
+grid <span class="string">on</span>
+
+<span class="comment">% Ex 7</span>
+
+<span class="comment">% clear; close all; clc;</span>
+load(<span class="string">'states_2bp.mat'</span>)
+
+figure(8)
+h1 = gca;
+earth_sphere(h1,<span class="string">'km'</span>);
+hold <span class="string">on</span>
+plot3(S(:,1),S(:,2),S(:,3))
+hold <span class="string">off</span>
+axis <span class="string">equal</span>
+xlabel(<span class="string">'X (km)'</span>)
+ylabel(<span class="string">'Y (km)'</span>)
+zlabel(<span class="string">'Z (km)'</span>)
+grid <span class="string">on</span>
+</pre>
+<pre class="codeoutput">Grades processed and saved to sheet: LetterGrade
+</pre>
+<img vspace="5" hspace="5" src="untitled3_01.png" alt=""> <img vspace="5" hspace="5" src="untitled3_02.png" alt=""> <img vspace="5" hspace="5" src="untitled3_03.png" alt=""> <img vspace="5" hspace="5" src="untitled3_04.png" alt=""> <img vspace="5" hspace="5" src="untitled3_05.png" alt=""> <img vspace="5" hspace="5" src="untitled3_06.png" alt=""> <img vspace="5" hspace="5" src="untitled3_07.png" alt=""> <img vspace="5" hspace="5" src="untitled3_08.png" alt=""> <p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2026a</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+% Ex 1
+
+fname = 'EGR115_Grades.xlsx';
+sname = 'Quiz#3';
+T = readtable(fname,'Sheet',sname);
+figure(1)
+plot(T.Grade,'o')
+ylabel('Grade (%)');
+ylim([0 100]);
+grid on
+
+for i = 1:height(T)   
+    if T.Grade(i) >= 80
+        T.Letter(i) = "Pass";
+    else
+        T.Letter(i) = "Fail";
+    end
+end
+
+sname_new = 'LetterGrade';
+writetable(T, fname, 'Sheet', sname_new);
+fprintf('Grades processed and saved to sheet: %s\n', sname_new);
+
+%Ex 2 
+
+Rn = 1;
+T = 1;
+a = 0.05;
+
+t = 0:0.01:30;
+R = Rn*exp(-a*t);
+x = R.*cos(t/T);
+y = R.*sin(t/T);
+
+figure(2)
+plot3(x,y,t)
+grid on
+xlabel('X [m]');
+ylabel('Y [m]');
+zlabel('Time [sec]');
+
+figure(3)
+plot3(x,y,t)
+grid on
+view(2)
+axis equal
+xlabel('X [m]');
+ylabel('Y [m]');
+zlabel('Time [sec]');
+
+% Ex 3
+x = -5:0.2:5;
+y = -5:0.2:5;
+
+[X, Y] = meshgrid(x, y);
+
+Z = cos(X) .* sin(Y);
+figure(4)
+mesh(X, Y, Z)
+title('3D Mesh Plot')
+xlabel('X'); ylabel('Y'); zlabel('Z');
+colorbar
+
+%Ex 4 
+
+figure(5)
+surf(X, Y, Z)
+title('3D Surface Plot')
+xlabel('X'); ylabel('Y'); zlabel('Z')
+colorbar
+
+%Ex 5
+
+figure(6)
+scatter3(X, Y, Z)
+title('3D Scatter Plot')
+xlabel('X'); ylabel('Y'); zlabel('Z');
+colorbar
+
+% Ex 6
+
+% clear; close all; clc;
+load('states_2bp.mat')
+[x,y,z]=sphere;
+x=x*6378; y=y*6378; z=z*6378;
+
+figure(7)
+surf(x,y,z);
+hold on
+
+plot3(S(:,1),S(:,2),S(:,3))
+hold off
+axis equal
+xlabel('X (km)')
+ylabel('Y (km)')
+zlabel('Z (km)')
+grid on
+
+% Ex 7
+
+% clear; close all; clc;
+load('states_2bp.mat')
+
+figure(8)
+h1 = gca;
+earth_sphere(h1,'km');
+hold on
+plot3(S(:,1),S(:,2),S(:,3))
+hold off
+axis equal
+xlabel('X (km)')
+ylabel('Y (km)')
+zlabel('Z (km)')
+grid on
+
+##### SOURCE END #####
+-->
+</body>
+</html>
